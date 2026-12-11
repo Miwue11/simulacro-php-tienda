@@ -1,0 +1,13 @@
+SOLUCION SIMULACRO TIENDA
+=========================
+Copia la carpeta en htdocs, importa instrucciones.sql y entra en login.php (Miguel / 1).
+
+Recordatorios:
+- session_start(), header() y setcookie() van ANTES de cualquier echo o HTML.
+- Despues de header("Location: ...") pon exit;
+- La cookie recien creada no esta en $_COOKIE hasta la siguiente vez que se carga la pagina.
+- Logout = vaciar $_SESSION + borrar la cookie de sesion + session_destroy().
+- Transaccion: beginTransaction() -> las dos UPDATE -> commit() si las dos van bien, rollBack() si no.
+  En comprar.php se procesa ANTES del HTML para que la cabecera ya salga con el saldo nuevo.
+- Fichero: modo "a" = escribir al final sin borrar; "w" = BORRA lo anterior.
+  Comprueba file_exists() antes de abrir para leer.
